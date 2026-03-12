@@ -1,16 +1,17 @@
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\model\Subject.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\controller\SubjectController.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\controller\AssessmentController.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\repository\AssessmentRepository.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\service\MarkService.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\repository\MarkRepository.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\repository\SubjectRepository.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\controller\UserController.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\repository\UserRepository.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\controller\AuthController.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\SchoolTrackerApplication.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\model\Mark.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\model\User.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\service\EmailService.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\controller\MarkController.java
-D:\CDAC-Infoway\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\model\Assessment.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\controller\AuthController.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\repository\UserRepository.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\service\MarkService.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\controller\UserController.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\model\Subject.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\model\Assessment.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\model\Mark.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\repository\SubjectRepository.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\repository\MarkRepository.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\controller\SubjectController.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\model\User.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\controller\AssessmentController.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\repository\AssessmentRepository.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\service\EmailService.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\service\SMSService.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\controller\MarkController.java
+C:\Users\dilip\OneDrive\Desktop\Student Assessment and Performance Tracker\Student Assessment and Performance Tracker\backend\src\main\java\com\schooltracker\SchoolTrackerApplication.java

@@ -1,1 +1,17 @@
+com\schooltracker\controller\AuthController.class
+com\schooltracker\service\SMSService.class
+com\schooltracker\model\User.class
+com\schooltracker\repository\MarkRepository.class
+com\schooltracker\service\MarkService.class
+com\schooltracker\SchoolTrackerApplication.class
+com\schooltracker\service\EmailService.class
+com\schooltracker\repository\UserRepository.class
+com\schooltracker\repository\SubjectRepository.class
+com\schooltracker\controller\AssessmentController.class
+com\schooltracker\controller\MarkController.class
+com\schooltracker\model\Mark.class
 com\schooltracker\model\Subject.class
+com\schooltracker\repository\AssessmentRepository.class
+com\schooltracker\controller\SubjectController.class
+com\schooltracker\controller\UserController.class
+com\schooltracker\model\Assessment.class
