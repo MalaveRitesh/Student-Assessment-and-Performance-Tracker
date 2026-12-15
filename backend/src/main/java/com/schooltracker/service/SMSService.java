@@ -35,10 +35,6 @@ public class SMSService {
 
     public void sendSMS(String mobileNumber, String messageText) {
         try {
-            if ("ACxxxx".equals(accountSid)) {
-                System.out.println("[MOCK SMS] To: " + mobileNumber + ", Msg: " + messageText);
-                return;
-            }
 
             // Twilio requires E.164 format (+CountryCodePhoneNumber)
             String formattedTo = mobileNumber.trim();

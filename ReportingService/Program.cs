@@ -37,11 +37,19 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors("AllowReact");
-app.UseHttpsRedirection();
-
-app.MapGet("/api/reports/student/{id}", async (int id) =>
+if (!app.Environment.IsDevelopment())
 {
-    string connectionString = "Server=localhost;Database=school_tracker_db;Uid=root;Pwd=Vinit@2002;";
+    app.UseHttpsRedirection();
+}
+
+app.MapGet("/api/reports/student/{id}", async (int id, IConfiguration config) =>
+{
+    string host = Environment.GetEnvironmentVariable("DB_HOST") ?? config["Database:Host"] ?? "localhost";
+    string dbName = Environment.GetEnvironmentVariable("DB_NAME") ?? config["Database:Name"] ?? "school_tracker_db";
+    string uid = Environment.GetEnvironmentVariable("DB_USERNAME") ?? config["Database:Username"] ?? "root";
+    string pwd = Environment.GetEnvironmentVariable("DB_PASSWORD") ?? config["Database:Password"] ?? "root";
+    string connectionString = config.GetConnectionString("DefaultConnection")
+        ?? $"Server={host};Database={dbName};Uid={uid};Pwd={pwd};";
     
     using IDbConnection db = new MySqlConnection(connectionString);
     

@@ -24,7 +24,6 @@ const FacultyDashboard = () => {
     const [subjects, setSubjects] = useState([]);
     const [assessments, setAssessments] = useState([]);
     const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState('');
 
     // View Students State
@@ -56,18 +55,6 @@ const FacultyDashboard = () => {
             fetchAssessments(storedUser.id);
         }
     }, []);
-
-    const fetchStudents = async () => {
-        try {
-            const response = await fetch(`${baseUrl}/api/users/role/Student`);
-            if (response.ok) {
-                const data = await response.json();
-                setStudents(data);
-            }
-        } catch (error) {
-            console.error('Error fetching students:', error);
-        }
-    };
 
     const handleEnterMarksClick = async (assessment) => {
         setSelectedAssessment(assessment);
@@ -140,8 +127,6 @@ const FacultyDashboard = () => {
             }
         } catch (error) {
             console.error('Error fetching subjects:', error);
-        } finally {
-            setLoading(false);
         }
     };
 

@@ -151,47 +151,59 @@ public class MarkService {
             messageBody += "\nBest Regards,\nStudent Performance Tracker System";
 
             // Send to Student
-            if (student.getEmail() != null && !student.getEmail().isEmpty()) {
-                System.out.println("Sending student email to: " + student.getEmail());
-                emailService.sendEmail(student.getEmail(), subject, messageBody);
+            try {
+                if (student.getEmail() != null && !student.getEmail().isEmpty()) {
+                    System.out.println("Sending student email to: " + student.getEmail());
+                    emailService.sendEmail(student.getEmail(), subject, messageBody);
+                }
+            } catch (Exception e) {
+                System.err.println("Failed to send student email: " + e.getMessage());
             }
 
             // Send to Parent (if available and different from student email)
-            if (student.getParentsEmail() != null && !student.getParentsEmail().isEmpty()
-                    && !student.getParentsEmail().equalsIgnoreCase(student.getEmail())) {
-                System.out.println("Sending parent email to: " + student.getParentsEmail());
-                String parentBody = String.format(
-                        "Dear Parent,\n\n" +
-                                "This is an update regarding your child %s's performance.\n\n" +
-                                "Assessment: %s (%s)\n" +
-                                "Score: %.1f / %.1f\n" +
-                                "Grade: %s\n" +
-                                "Performance Trend: %s\n\n",
-                        student.getName(), assessmentName, subjectName, obtained, total, grade, trend);
+            try {
+                if (student.getParentsEmail() != null && !student.getParentsEmail().isEmpty()
+                        && !student.getParentsEmail().equalsIgnoreCase(student.getEmail())) {
+                    System.out.println("Sending parent email to: " + student.getParentsEmail());
+                    String parentBody = String.format(
+                            "Dear Parent,\n\n" +
+                                    "This is an update regarding your child %s's performance.\n\n" +
+                                    "Assessment: %s (%s)\n" +
+                                    "Score: %.1f / %.1f\n" +
+                                    "Grade: %s\n" +
+                                    "Performance Trend: %s\n\n",
+                            student.getName(), assessmentName, subjectName, obtained, total, grade, trend);
 
-                if ("Improved".equalsIgnoreCase(trend)) {
-                    parentBody += "Your child's performance has improved. Keep encouraging them!\n";
-                } else if ("Declined".equalsIgnoreCase(trend)) {
-                    parentBody += "There has been a slight decline in performance. A little extra focus might help.\n";
+                    if ("Improved".equalsIgnoreCase(trend)) {
+                        parentBody += "Your child's performance has improved. Keep encouraging them!\n";
+                    } else if ("Declined".equalsIgnoreCase(trend)) {
+                        parentBody += "There has been a slight decline in performance. A little extra focus might help.\n";
+                    }
+
+                    parentBody += "\nBest Regards,\nStudent Performance Tracker System";
+                    emailService.sendEmail(student.getParentsEmail(), subject, parentBody);
                 }
-
-                parentBody += "\nBest Regards,\nStudent Performance Tracker System";
-                emailService.sendEmail(student.getParentsEmail(), subject, parentBody);
+            } catch (Exception e) {
+                System.err.println("Failed to send parent email: " + e.getMessage());
             }
 
             // Send SMS to Parent (if available)
-            String parentMobile = student.getParentsMobile();
-            System.out.println("Processing SMS check for student: " + student.getName() + ", Parent Mobile: ["
-                    + parentMobile + "]");
+            try {
+                String parentMobile = student.getParentsMobile();
+                System.out.println("Processing SMS check for student: " + student.getName() + ", Parent Mobile: ["
+                        + parentMobile + "]");
 
-            if (parentMobile != null && !parentMobile.trim().isEmpty()) {
-                System.out.println("Triggering SMSService for: " + parentMobile);
-                String smsContent = String.format(
-                        "Tracker Alert: %s scored %.1f/%.1f in %s. Grade: %s. Trend: %s.",
-                        student.getName(), obtained, total, assessmentName, grade, trend);
-                smsService.sendSMS(parentMobile, smsContent);
-            } else {
-                System.out.println("No parent mobile found for student: " + student.getName());
+                if (parentMobile != null && !parentMobile.trim().isEmpty()) {
+                    System.out.println("Triggering SMSService for: " + parentMobile);
+                    String smsContent = String.format(
+                            "Tracker Alert: %s scored %.1f/%.1f in %s. Grade: %s. Trend: %s.",
+                            student.getName(), obtained, total, assessmentName, grade, trend);
+                    smsService.sendSMS(parentMobile, smsContent);
+                } else {
+                    System.out.println("No parent mobile found for student: " + student.getName());
+                }
+            } catch (Exception e) {
+                System.err.println("Failed to send parent SMS: " + e.getMessage());
             }
 
         } catch (Exception e) {

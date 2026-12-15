@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { GraduationCap, ArrowLeft } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -7,13 +7,7 @@ import './Login.css';
 const Login = () => {
     const location = useLocation();
     const navigate = useNavigate();
-    const [role, setRole] = useState('Student');
-
-    useEffect(() => {
-        if (location.state && location.state.role) {
-            setRole(location.state.role);
-        }
-    }, [location.state]);
+    const [role, setRole] = useState(() => location.state?.role || 'Student');
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -49,7 +43,7 @@ const Login = () => {
                 const message = await response.text();
                 setError(message);
             }
-        } catch (err) {
+        } catch {
             setError('Server connection failed. Please ensure the backend is running.');
         }
     };
